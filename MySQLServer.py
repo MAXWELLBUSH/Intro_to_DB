@@ -1,5 +1,3 @@
-# MySQLServer.py
-
 import mysql.connector
 from mysql.connector import Error
 
@@ -8,8 +6,8 @@ def create_database():
         # Connect to MySQL server (assumes localhost, root user)
         connection = mysql.connector.connect(
             host='localhost',
-            user='root',  # Change if needed
-            password=''   # Add your password
+            user='root',  # Change if using different user
+            password='your_password'  # ⚠️ Replace with your MySQL password
         )
 
         if connection.is_connected():
@@ -21,7 +19,7 @@ def create_database():
         print(f"Error: {e}")
 
     finally:
-        # Close connections
+        # Clean up
         if connection.is_connected():
             cursor.close()
             connection.close()
